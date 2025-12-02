@@ -1,0 +1,15 @@
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\bin\Debug\net9.0\Tests.Data.deps.json
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\bin\Debug\net9.0\Tests.Data.dll
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\bin\Debug\net9.0\Tests.Data.pdb
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\bin\Debug\net9.0\Domain.dll
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\bin\Debug\net9.0\Domain.pdb
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.csproj.AssemblyReference.cache
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.GeneratedMSBuildEditorConfig.editorconfig
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.AssemblyInfoInputs.cache
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.AssemblyInfo.cs
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.csproj.CoreCompileInputs.cache
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.csproj.Up2Date
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.dll
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\refint\Tests.Data.dll
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\Tests.Data.pdb
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\tests\Tests.Data\obj\Debug\net9.0\ref\Tests.Data.dll

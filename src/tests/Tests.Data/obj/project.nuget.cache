@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "piWB6m8Ejws=",
+  "success": true,
+  "projectFilePath": "D:\\OA\\3 year\\1 semester\\RestAPI\\Cashentai\\src\\tests\\Tests.Data\\Tests.Data.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\anton\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,12 @@
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\bin\Debug\net9.0\Domain.deps.json
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\bin\Debug\net9.0\Domain.dll
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\bin\Debug\net9.0\Domain.pdb
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\Domain.csproj.AssemblyReference.cache
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\Domain.AssemblyInfoInputs.cache
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\Domain.AssemblyInfo.cs
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\Domain.csproj.CoreCompileInputs.cache
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\Domain.dll
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\refint\Domain.dll
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\Domain.pdb
+D:\OA\3 year\1 semester\RestAPI\Cashentai\src\Domain\obj\Debug\net9.0\ref\Domain.dll

@@ -1,0 +1,6 @@
+{
+  "Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\OA\\3 year\\1 semester\\RestAPI\\Cashentai\\src\\Api",
+  "Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\OA\\3 year\\1 semester\\RestAPI\\Cashentai\\src\\Application",
+  "Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\OA\\3 year\\1 semester\\RestAPI\\Cashentai\\src\\Domain",
+  "Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\OA\\3 year\\1 semester\\RestAPI\\Cashentai\\src\\Infrastructure"
+}

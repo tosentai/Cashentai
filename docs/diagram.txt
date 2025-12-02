@@ -1,0 +1,210 @@
+﻿Project Cashentai {
+  database_type: 'PostgreSQL'
+  Note: 'Expense Tracker Application - Clean Architecture with DDD'
+}
+
+// ============================================
+// USERS & PROFILES
+// ============================================
+
+Table users {
+  id uuid [pk, default: `gen_random_uuid()`]
+  email varchar(255) [not null, unique]
+  password_hash varchar(255) [not null]
+  full_name varchar(255) [not null]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  
+  Note: 'User entity - aggregate root'
+}
+
+Table user_profiles {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [ref: - users.id, not null, unique]
+  currency varchar(3) [not null, default: 'UAH']
+  language varchar(5) [not null, default: 'uk-UA']
+  timezone varchar(50) [not null, default: 'Europe/Kiev']
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  
+  Note: 'User profile settings - ONE-TO-ONE with users'
+}
+
+// ============================================
+// ACCOUNTS
+// ============================================
+
+Enum account_type {
+  Cash
+  Card
+  BankAccount
+  Savings
+  Investment
+}
+
+Table accounts {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [ref: > users.id, not null]
+  name varchar(100) [not null]
+  account_type account_type [not null]
+  balance decimal(19,4) [not null, default: 0]
+  currency varchar(3) [not null, default: 'UAH']
+  icon varchar(50)
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  
+  Note: 'Financial accounts - ONE-TO-MANY from users'
+}
+
+// ============================================
+// CATEGORIES
+// ============================================
+
+Enum category_type {
+  Income
+  Expense
+}
+
+Table categories {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [ref: > users.id, not null]
+  name varchar(100) [not null]
+  icon varchar(50)
+  color varchar(7)
+  category_type category_type [not null]
+  parent_category_id uuid [ref: > categories.id, null]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  
+  indexes {
+    (user_id, name) [unique]
+  }
+  
+  Note: 'Transaction categories - self-referencing for subcategories'
+}
+
+// ============================================
+// TRANSACTIONS
+// ============================================
+
+Enum transaction_type {
+  Income
+  Expense
+  Transfer
+}
+
+Table transactions {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [ref: > users.id, not null]
+  account_id uuid [ref: > accounts.id, not null]
+  category_id uuid [ref: > categories.id, null]
+  amount decimal(19,4) [not null]
+  transaction_type transaction_type [not null]
+  description text
+  transaction_date date [not null, default: `CURRENT_DATE`]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  
+  indexes {
+    (user_id, transaction_date)
+    (account_id, transaction_date)
+    (category_id)
+  }
+  
+  Note: 'Main transaction entity - aggregate root'
+}
+
+// ============================================
+// TAGS (Many-to-Many with Transactions)
+// ============================================
+
+Table tags {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [ref: > users.id, not null]
+  name varchar(50) [not null]
+  color varchar(7) [not null, default: '#808080']
+  created_at timestamp [not null, default: `now()`]
+  
+  indexes {
+    (user_id, name) [unique]
+  }
+  
+  Note: 'Tags for transactions - MANY-TO-MANY relationship'
+}
+
+Table transaction_tags {
+  transaction_id uuid [ref: > transactions.id, not null]
+  tag_id uuid [ref: > tags.id, not null]
+  created_at timestamp [not null, default: `now()`]
+  
+  indexes {
+    (transaction_id, tag_id) [pk]
+  }
+  
+  Note: 'Junction table for MANY-TO-MANY between transactions and tags'
+}
+
+// ============================================
+// BUDGETS
+// ============================================
+
+Enum budget_period_type {
+  Daily
+  Weekly
+  Monthly
+  Yearly
+  Custom
+}
+
+Table budgets {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [ref: > users.id, not null]
+  category_id uuid [ref: > categories.id, not null]
+  amount decimal(19,4) [not null]
+  spent_amount decimal(19,4) [not null, default: 0]
+  period_type budget_period_type [not null]
+  period_start date [not null]
+  period_end date [not null]
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  
+  indexes {
+    (user_id, category_id, period_start)
+  }
+  
+  Note: 'Budget limits for categories - aggregate root'
+}
+
+// ============================================
+// RECURRING TRANSACTIONS
+// ============================================
+
+Enum recurrence_frequency {
+  Daily
+  Weekly
+  Biweekly
+  Monthly
+  Quarterly
+  Yearly
+}
+
+Table recurring_transactions {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [ref: > users.id, not null]
+  account_id uuid [ref: > accounts.id, not null]
+  category_id uuid [ref: > categories.id, null]
+  amount decimal(19,4) [not null]
+  transaction_type transaction_type [not null]
+  description text
+  frequency recurrence_frequency [not null]
+  start_date date [not null]
+  end_date date
+  next_occurrence date [not null]
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  
+  Note: 'Recurring/scheduled transactions - aggregate root'
+}
